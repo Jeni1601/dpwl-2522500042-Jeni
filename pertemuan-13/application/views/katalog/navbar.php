@@ -149,7 +149,11 @@ unset($_SESSION['flash_transaksi']);
                                 Pembayaran
                             </a>
                         </li>
-
+                        <li class="nav-item"> 
+  <a class="nav-link" href="<?= $e(site_url('penyewa/riwayat-transaksi')) ?>"> 
+    Riwayat 
+  </a> 
+</li> 
                         <!-- Menu Logout -->
                         <li class="nav-item">
 
