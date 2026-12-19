@@ -180,3 +180,27 @@ Hasil implementasi meliputi:
 - tidak ada perbaikan
 
 **Status Implementasi:** [Selesai ]
+
+### F.3. Pengujian View Dasbor dan Laporan Sewa
+
+| No. | Skenario | Hasil Aktual | Status |
+|---|---|---|---|
+| 1 | Menampilkan dasbor analitik | Dasbor menampilkan enam indikator utama. | Sesuai |
+| 2 | Filter periode dasbor | Data dasbor menyesuaikan periode yang dipilih. | Sesuai |
+| 3 | Menampilkan grafik transaksi berdasarkan status | Grafik Doughnut dan keterangan status transaksi ditampilkan. | Sesuai |
+| 4 | Menampilkan halaman Laporan Sewa | Halaman Laporan Sewa berhasil dibuka. | Sesuai |
+| 5 | Filter periode laporan | Data laporan menyesuaikan periode yang dipilih. | Sesuai |
+| 6 | Menampilkan ringkasan pembayaran dan denda | Total pembayaran valid dan denda ditampilkan. | Sesuai |
+| 7 | Menampilkan tabel laporan transaksi | Tabel rincian transaksi berhasil ditampilkan. | Sesuai |
+| 8 | Pengujian regresi menu dan fitur P1–P13 | Menu dan fitur sebelumnya tetap dapat diakses. | Sesuai |
+
+**Catatan Pengujian:**
+
+- Tanggal pengujian: 19 Desember 2026
+- Data uji: Data transaksi pada database aplikasi DPWL.
+- Temuan: Tampilan dasbor analitik dan laporan sewa berhasil diintegrasikan.
+- Perbaikan: Perapian tampilan menu Laporan pada sidebar.
+
+**Kesimpulan Pengujian:**
+
+Pengujian View Dasbor Analitik dan Laporan Sewa telah dilakukan. Fitur dapat berjalan sesuai kebutuhan P14 dan fitur sebelumnya tetap dipertahankan.
