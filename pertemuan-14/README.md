@@ -111,3 +111,39 @@ Perubahan meliputi:
  - Mengubah label Dashboard menjadi Dasbor Analitik. - Menambahkan menu Laporan dengan submenu Laporan Sewa. - Menghubungkan submenu dengan route `admin/laporan/sewa`. - Menampilkan penanda aktif pada menu sesuai route yang sedang dibuka. - Mempertahankan menu administrasi yang telah tersedia pada P1–P13. 
  
 Navigasi menggunakan struktur menu AdminLTE 2.4.18 dan URL yang dibentuk melalui `site_url()`. 
+
+### E.3. Pemeriksaan Route dan Navigasi 
+ 
+Pemeriksaan dilakukan untuk memastikan route laporan telah diarahkan ke Controller yang sesuai dan 
+navigasi P14 telah terintegrasi dengan struktur menu aplikasi. 
+ 
+Aspek pemeriksaan meliputi: 
+ 
+1. Route `admin/laporan/sewa` diarahkan ke `Laporan_controller/sewa`. 
+2. Pemanggilan URL laporan mencapai proses pada method `sewa()`. 
+3. Menu Laporan memiliki tautan menuju route `admin/laporan/sewa`. 
+4. Menu Dasbor Analitik memiliki tautan menuju route dashboard. 
+5. Route dan menu administrasi P1–P13 tetap dipertahankan. 
+6. Pengendalian akses admin tetap mengikuti mekanisme autentikasi aplikasi. 
+ 
+Pada tahap ini, pesan View tidak ditemukan dapat diterima apabila menunjukkan bahwa Controller telah 
+mencapai proses pemanggilan View laporan. Kondisi tersebut belum menunjukkan bahwa halaman laporan 
+berhasil ditampilkan. Pengujian tampilan dilanjutkan setelah View dibuat pada tahap F. 
+ 
+Catat hasil pemeriksaan aktual berikut: 
+
+| No. | Aspek Pemeriksaan | Hasil Aktual | Status |
+|---|---|---|---|
+| 1 | Pemetaan route laporan | Route laporan sewa diarahkan ke Laporan_controller. | Sesuai |
+| 2 | Pemanggilan method `sewa()` | Method sewa() berhasil dipanggil. | Sesuai |
+| 3 | Tautan menu Laporan | Menu Laporan terhubung ke halaman Laporan Sewa. | Sesuai |
+| 4 | Tautan menu Dasbor Analitik | Menu Dasbor Analitik terhubung ke halaman dashboard. | Sesuai |
+| 5 | Keberlanjutan route dan menu P1–P13 | Menu dan route sebelumnya tetap dipertahankan. | Sesuai |
+| 6 | Pengendalian akses admin | Akses halaman laporan dibatasi untuk admin. | Sesuai |
+
+**Catatan temuan dan perbaikan:**
+
+- Ditemukan tampilan menu Laporan yang kurang rapi.
+- Dilakukan perbaikan pada struktur menu sidebar agar tampil lebih rapi.
+
+**Status Pemeriksaan E.3:** Sesuai
