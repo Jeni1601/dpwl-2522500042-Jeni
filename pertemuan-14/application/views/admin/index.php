@@ -1,4 +1,3 @@
-```php
 <?php
 require APPPATH . '/views/templates/header.php';
 ?>
