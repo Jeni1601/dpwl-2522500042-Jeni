@@ -8,34 +8,55 @@ class Laporan_controller extends Controller
  
   public function __construct() 
   { 
-    require_once APPPATH . 'helpers/auth_helper.php';
-      $this->model = new Dasbor_model(); 
+    require_once APPPATH . 'helpers/auth_helper.php'; 
+    $this->model = new Dasbor_model(); 
   } 
  
-  public function sewa(): void
-  {
-    $this->tampilkanLaporan('admin/laporan_sewa');
-  }
-
-  public function cetak(): void
-  {
-    $this->tampilkanLaporan('admin/laporan_sewa_cetak');
-  }
-
-  private function tampilkanLaporan(string $halaman): void
+  /** Menampilkan laporan sewa berdasarkan filter periode. */ 
+  public function sewa(): void 
   { 
     require_admin_login(); 
-    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET') { 
-      http_response_code(405); 
-      header('Allow: GET'); 
-      exit('Metode permintaan tidak diizinkan.'); 
+    $this->wajibMetode('GET'); 
+ 
+    $data = $this->ambilDataLaporanSewa(); 
+    $this->view('admin/laporan_sewa', $data + [ 
+      'username' => (string) $_SESSION['admin_username'] 
+    ]); 
+  } 
+ 
+  /** Menampilkan versi siap cetak dengan filter dan sumber data yang sama. */ 
+  public function cetakSewa(): void 
+  { 
+    require_admin_login(); 
+    $this->wajibMetode('GET'); 
+ 
+    $data = $this->ambilDataLaporanSewa(); 
+ 
+    if ($data['errors'] !== []) { 
+      http_response_code(400); 
+      $this->view('admin/laporan_sewa_cetak', $data + [ 
+        'username' => (string) $_SESSION['admin_username'] 
+      ]); 
+      return; 
     } 
  
+    $this->view('admin/laporan_sewa_cetak', $data + [ 
+      'username' => (string) $_SESSION['admin_username'] 
+    ]); 
+  } 
+ 
+  /** 
+   * Menyiapkan data laporan untuk layar dan cetakan agar filter, 
+   * rincian transaksi, serta rekapitulasi selalu menggunakan sumber yang sama. 
+   */ 
+  private function ambilDataLaporanSewa(): array 
+  { 
     $zonaWaktu = new DateTimeZone('Asia/Jakarta'); 
     $hariIni = new DateTimeImmutable('today', $zonaWaktu); 
     $awalBulan = $hariIni->modify('first day of this month'); 
     $mulaiInput = $_GET['tanggal_mulai'] ?? $awalBulan->format('Y-m-d'); 
     $selesaiInput = $_GET['tanggal_selesai'] ?? $hariIni->format('Y-m-d'); 
+ 
     $filter = [ 
       'tanggal_mulai' => is_string($mulaiInput) ? trim($mulaiInput) : '', 
       'tanggal_selesai' => is_string($selesaiInput) ? trim($selesaiInput) : '' 
@@ -43,9 +64,14 @@ class Laporan_controller extends Controller
  
     $tanggalMulai = $this->validasiTanggal($filter['tanggal_mulai']); 
     $tanggalSelesai = $this->validasiTanggal($filter['tanggal_selesai']); 
-    $errors = []; 
-    if ($tanggalMulai === null) $errors[] = 'Tanggal mulai tidak valid. Gunakan format YYYY-MM-DD.'; 
-    if ($tanggalSelesai === null) $errors[] = 'Tanggal selesai tidak valid. Gunakan format YYYY-MM-DD.'; 
+     $errors = []; 
+ 
+    if ($tanggalMulai === null) { 
+      $errors[] = 'Tanggal mulai tidak valid. Gunakan format YYYY-MM-DD.'; 
+    } 
+    if ($tanggalSelesai === null) { 
+      $errors[] = 'Tanggal selesai tidak valid. Gunakan format YYYY-MM-DD.'; 
+    } 
     if ($tanggalMulai !== null && $tanggalSelesai !== null && $tanggalMulai > $tanggalSelesai) { 
       $errors[] = 'Tanggal mulai tidak boleh melebihi tanggal selesai.'; 
     } 
@@ -58,13 +84,12 @@ class Laporan_controller extends Controller
           $tanggalSelesai->format('Y-m-d') 
         ); 
       } catch (Throwable $e) { 
-        error_log('Laporan sewa P14: ' . $e->getMessage()); 
+        error_log('Laporan sewa P15: ' . $e->getMessage()); 
         $errors[] = 'Laporan sewa gagal diproses. Periksa koneksi dan struktur basis data.'; 
       } 
     } 
  
-    // Rekapitulasi dihitung dari baris laporan yang sama agar konsisten 
-    // dengan transaksi yang ditampilkan setelah filter periode diterapkan. 
+    // Rekapitulasi dihitung dari baris laporan yang sama. 
     $totalPembayaranSewa = 0.0; 
     $totalDenda = 0.0; 
     if ($errors === []) { 
@@ -74,23 +99,47 @@ class Laporan_controller extends Controller
       } 
     } 
  
-    $this->view($halaman, [ 
-      'username' => (string) $_SESSION['admin_username'], 
+    return [ 
       'filter' => $filter, 
       'errors' => $errors, 
       'laporan' => $laporan, 
       'total_pembayaran_sewa' => $totalPembayaranSewa, 
       'total_denda' => $totalDenda 
-    ]); 
+    ]; 
   } 
  
   private function validasiTanggal(string $nilai): ?DateTimeImmutable 
   { 
-    if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $nilai)) return null; 
-    $tanggal = DateTimeImmutable::createFromFormat('!Y-m-d', $nilai, new DateTimeZone('Asia/Jakarta')); 
+    if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $nilai)) { 
+      return null; 
+    } 
+ 
+    $tanggal = DateTimeImmutable::createFromFormat( 
+      '!Y-m-d', 
+      $nilai, 
+      new DateTimeZone('Asia/Jakarta') 
+    ); 
     $kesalahan = DateTimeImmutable::getLastErrors(); 
-    if ($tanggal === false || ($kesalahan !== false && ($kesalahan['warning_count'] > 0 || 
-$kesalahan['error_count'] > 0)) || $tanggal->format('Y-m-d') !== $nilai) return null; 
+ 
+    if ( 
+      $tanggal === false || 
+      ($kesalahan !== false && ($kesalahan['warning_count'] > 0 || $kesalahan['error_count'] > 0)) || 
+      $tanggal->format('Y-m-d') !== $nilai 
+    ) { 
+      return null; 
+    } 
+ 
     return $tanggal; 
-  }
-}
+  } 
+ 
+  private function wajibMetode(string $metodeDiizinkan): void 
+  { 
+    $metodeAktif = strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET')); 
+    if ($metodeAktif !== $metodeDiizinkan) { 
+      http_response_code(405); 
+      header('Allow: ' . $metodeDiizinkan); 
+exit('Method Not Allowed'); 
+} 
+} 
+} 
+

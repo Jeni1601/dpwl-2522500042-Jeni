@@ -124,3 +124,6 @@ $route['penyewa/riwayat-transaksi'] = 'Penyewa_controller/riwayatTransaksi';
 // Dasbor menggunakan $route['admin'] = 'Admin/index'; 
 $route['admin/laporan/sewa'] = 'Laporan_controller/sewa';
 $route['admin/laporan/sewa/cetak'] = 'Laporan_controller/cetak';
+
+// Route P15 - Keluaran Cetak Laporan Sewa 
+$route['admin/laporan/sewa/cetak'] = 'Laporan_controller/cetakSewa';

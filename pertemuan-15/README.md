@@ -195,3 +195,38 @@ Pengujian route dan keluaran cetak dilanjutkan pada Bagian E dan F.
 ### D.5. Kesimpulan
 
 Controller telah berhasil mengelola permintaan laporan dan keluaran cetak dengan menggunakan sumber data serta parameter periode yang sama. Controller siap diintegrasikan dengan route dan View keluaran cetak pada tahap berikutnya.
+### E.3. Pemeriksaan Route dan Navigasi
+
+Pemeriksaan dilakukan untuk memastikan route laporan telah diarahkan ke Controller yang sesuai dan navigasi P15 telah terintegrasi dengan struktur menu aplikasi.
+
+Aspek pemeriksaan meliputi:
+
+1. Route `admin/laporan/sewa` diarahkan ke `Laporan_controller/sewa`.
+2. Pemanggilan URL laporan mencapai proses pada method `sewa()`.
+3. Menu Laporan memiliki tautan menuju route `admin/laporan/sewa`.
+4. Menu Dasbor Analitik memiliki tautan menuju route dashboard.
+5. Route dan menu administrasi P1–P14 tetap dipertahankan.
+6. Pengendalian akses admin tetap mengikuti mekanisme autentikasi aplikasi.
+
+Pada tahap ini, pesan View tidak ditemukan dapat diterima apabila menunjukkan bahwa Controller telah mencapai proses pemanggilan View laporan. Kondisi tersebut belum menunjukkan bahwa halaman laporan berhasil ditampilkan. Pengujian tampilan dilanjutkan setelah View dibuat pada tahap F.
+
+**Hasil Pemeriksaan Aktual:**
+
+| No. | Aspek Pemeriksaan | Hasil Aktual | Status |
+|---|---|---|---|
+| 1 | Pemetaan route laporan | Route `admin/laporan/sewa` diarahkan ke `Laporan_controller/sewa`. | Sesuai |
+| 2 | Pemanggilan method `sewa()` | URL laporan mencapai proses method `sewa()` pada Controller. | Sesuai |
+| 3 | Tautan menu Laporan | Menu Laporan mengarah ke route `admin/laporan/sewa`. | Sesuai |
+| 4 | Tautan menu Dasbor Analitik | Menu Dasbor Analitik mengarah ke halaman dashboard. | Sesuai |
+| 5 | Keberlanjutan route dan menu P1–P14 | Route dan menu administrasi sebelumnya tetap dipertahankan. | Sesuai |
+| 6 | Pengendalian akses admin | Akses laporan mengikuti mekanisme autentikasi admin. | Sesuai |
+
+**Catatan Temuan dan Perbaikan:**
+
+- Route laporan telah diarahkan ke Controller dan method yang sesuai.
+- Pemanggilan URL laporan telah mencapai proses method `sewa()`.
+- Menu Laporan dan Dasbor Analitik tetap terhubung dengan route masing-masing.
+- Route dan menu administrasi dari P1–P14 tetap dipertahankan.
+- Pengujian tampilan laporan dilanjutkan pada tahap F setelah View selesai dikembangkan.
+
+**Status Pemeriksaan E.3:** Sesuai
