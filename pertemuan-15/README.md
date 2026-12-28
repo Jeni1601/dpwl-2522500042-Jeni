@@ -275,3 +275,36 @@ Pada pengujian ditemukan tampilan tombol Cetak Laporan yang muncul dua kali dan 
 ### F.4. Kesimpulan
 
 View laporan dan keluaran cetak telah berhasil menyajikan data berdasarkan periode yang dipilih dengan rekapitulasi dan rincian transaksi yang konsisten. Fitur pencetakan laporan dapat digunakan untuk menampilkan pratinjau dan menyimpan laporan dalam bentuk PDF.
+
+## Penguatan Arsitektur MVC
+
+### Alur Pemrosesan Aplikasi
+
+Pada fitur Laporan Sewa, proses dimulai ketika admin membuka halaman laporan melalui browser. Permintaan tersebut diterima oleh Front Controller, kemudian Router menentukan Controller yang akan dijalankan. Controller memeriksa akses admin dan tanggal periode laporan yang dipilih. Setelah itu, Controller memanggil Model untuk mengambil data transaksi dari database MySQL. Data yang sudah diperoleh dikirim kembali ke Controller, lalu ditampilkan melalui View dalam bentuk laporan sewa atau laporan cetak.
+
+### Pemisahan Tanggung Jawab
+
+| Komponen | Tanggung Jawab |
+|---|---|
+| Front Controller | Menerima permintaan dari browser dan memulai proses aplikasi. |
+| Router | Menentukan Controller dan method yang akan dijalankan. |
+| Controller | Mengatur proses laporan, memeriksa akses admin, dan menghubungkan Model dengan View. |
+| Model | Mengambil dan mengolah data laporan dari database MySQL. |
+| View | Menampilkan data laporan sewa dan hasil cetak kepada admin. |
+
+### Pemetaan Homemade MVC dengan Framework Web
+
+| Komponen | Homemade MVC DPWL | CodeIgniter 3 |
+|---|---|---|
+| Front Controller | `index.php` | `index.php` |
+| Routing | `system/core/Router.php` dan `application/config/routes.php` | `application/config/routes.php` |
+| Controller | `application/controllers/` | `application/controllers/` |
+| Model | `application/models/` | `application/models/` |
+| View | `application/views/` | `application/views/` |
+| Konfigurasi | `application/config/` | `application/config/` |
+
+Dari tabel tersebut, dapat diketahui bahwa Homemade MVC DPWL memiliki konsep yang hampir sama dengan CodeIgniter 3. Keduanya menggunakan Controller untuk mengatur proses, Model untuk mengolah data, dan View untuk menampilkan hasil. Perbedaannya terdapat pada struktur dan cara kerja masing-masing sistem.
+
+### Kesimpulan
+
+Dari kegiatan P15, saya memahami bahwa arsitektur MVC membantu memisahkan bagian pengolahan data, proses aplikasi, dan tampilan. Dengan memahami Homemade MVC dan perbandingannya dengan CodeIgniter 3, saya menjadi lebih mudah memahami konsep framework web yang akan dipelajari selanjutnya.
