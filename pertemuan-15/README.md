@@ -230,3 +230,48 @@ Pada tahap ini, pesan View tidak ditemukan dapat diterima apabila menunjukkan ba
 - Pengujian tampilan laporan dilanjutkan pada tahap F setelah View selesai dikembangkan.
 
 **Status Pemeriksaan E.3:** Sesuai
+## F. Pengembangan View Laporan dan Keluaran Cetak 
+ 
+### F.1. Perubahan View Laporan 
+ 
+Berkas yang diperbarui: 
+ 
+`application/views/admin/laporan_sewa.php` 
+ 
+Perubahan: 
+ - Menambahkan tombol Cetak Laporan. - Meneruskan parameter tanggal mulai dan tanggal selesai ke route cetak. - Membuka keluaran cetak pada tab baru. 
+ 
+### F.2. View Keluaran Cetak 
+ 
+Berkas baru: 
+ 
+`application/views/admin/laporan_sewa_cetak.php` 
+ 
+Informasi yang disajikan: 
+ - Judul dan periode laporan. - Total pembayaran sewa valid. - Total denda. - Jumlah transaksi. - Rincian transaksi penyewaan. 
+ 
+Teknik pencetakan: 
+ - CSS @page untuk ukuran dan orientasi kertas. - CSS @media print untuk mengatur elemen yang dicetak. - window.print() untuk membuka fasilitas pencetakan browser. 
+ 
+### F.3. Hasil Pengujian
+
+Berdasarkan pengujian yang dilakukan pada view laporan sewa dan keluaran cetak, diperoleh hasil sebagai berikut:
+
+| No. | Komponen Pengujian | Hasil |
+|---|---|---|
+| 1 | Tombol Cetak Laporan | Berhasil |
+| 2 | Penerusan parameter periode | Berhasil |
+| 3 | Kesesuaian rekapitulasi | Berhasil |
+| 4 | Kesesuaian rincian transaksi | Berhasil |
+| 5 | Penanganan data kosong | Berhasil |
+| 6 | Tampilan pratinjau cetak | Berhasil |
+| 7 | Penyimpanan PDF | Berhasil |
+| 8 | Pengendalian akses route cetak | Berhasil |
+
+**Temuan atau perbaikan:**
+
+Pada pengujian ditemukan tampilan tombol Cetak Laporan yang muncul dua kali dan tata letak filter periode yang kurang rapi. Perbaikan dilakukan pada berkas `application/views/admin/laporan_sewa.php` dengan menghapus tombol cetak yang duplikat dan merapikan susunan elemen filter. Setelah perbaikan, tampilan laporan menjadi lebih terstruktur dan mudah digunakan.
+
+### F.4. Kesimpulan
+
+View laporan dan keluaran cetak telah berhasil menyajikan data berdasarkan periode yang dipilih dengan rekapitulasi dan rincian transaksi yang konsisten. Fitur pencetakan laporan dapat digunakan untuk menampilkan pratinjau dan menyimpan laporan dalam bentuk PDF.
